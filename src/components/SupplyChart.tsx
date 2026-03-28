@@ -103,7 +103,7 @@ export function SupplyChart({ data }: SupplyChartProps) {
                   fontSize: '12px',
                 }}
                 labelFormatter={(ts) => new Date(ts).toLocaleString()}
-                formatter={(value: number) => [formatNumber(value.toString()) + ' oz', 'Total Supply']}
+                formatter={(value) => [formatNumber(String(value ?? 0)) + ' oz', 'Total Supply']}
               />
               <Area
                 type="monotone"
