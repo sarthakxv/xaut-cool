@@ -1,0 +1,44 @@
+'use client';
+
+import { useUnit } from '@/hooks/useUnit';
+import { convertOz } from '@/lib/units';
+import { formatSupply } from '@/lib/format';
+import { UnitToggle } from './UnitToggle';
+
+interface SupplyHeroProps {
+  totalOz: string;
+  goldPriceUsd: string;
+  updatedAt: string;
+}
+
+export function SupplyHero({ totalOz, goldPriceUsd, updatedAt }: SupplyHeroProps) {
+  const { unit } = useUnit();
+  const converted = convertOz(totalOz, unit, goldPriceUsd);
+  const formatted = formatSupply(converted, unit);
+  const timeAgo = getTimeAgo(updatedAt);
+
+  return (
+    <div className="text-center">
+      <p className="mb-2 text-sm text-[var(--color-text-secondary)]">Current Supply</p>
+      <p className="text-5xl font-bold tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
+        {formatted}
+      </p>
+      <p className="mt-2 text-sm text-[var(--color-text-secondary)]">issued</p>
+      <div className="mt-4 flex items-center justify-center gap-4">
+        <UnitToggle />
+        <span className="text-xs text-[var(--color-text-secondary)]">
+          Updated {timeAgo}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function getTimeAgo(isoDate: string): string {
+  const diff = Date.now() - new Date(isoDate).getTime();
+  const minutes = Math.floor(diff / 60000);
+  if (minutes < 1) return 'just now';
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.floor(minutes / 60);
+  return `${hours}h ago`;
+}

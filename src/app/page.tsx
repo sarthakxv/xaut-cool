@@ -1,9 +1,37 @@
-export default function Home() {
+import { readLatestSupply, readDeltas } from '@/lib/redis';
+import { SupplyHero } from '@/components/SupplyHero';
+import { DeltaCards } from '@/components/DeltaCards';
+import { ChainList } from '@/components/ChainList';
+
+export const dynamic = 'force-dynamic';
+
+export default async function Home() {
+  const [snapshot, deltas] = await Promise.all([readLatestSupply(), readDeltas()]);
+
+  if (!snapshot) {
+    return (
+      <div className="py-20 text-center">
+        <h1 className="text-2xl font-bold text-[var(--color-gold-accent)]">xaut.cool</h1>
+        <p className="mt-4 text-[var(--color-text-secondary)]">
+          Supply data is being fetched. Check back in a few minutes.
+        </p>
+      </div>
+    );
+  }
+
   return (
-    <main className="flex min-h-screen items-center justify-center">
-      <h1 className="text-4xl font-bold" style={{ color: 'var(--color-gold-accent)' }}>
-        xaut.cool
-      </h1>
-    </main>
+    <div className="space-y-8">
+      <SupplyHero
+        totalOz={snapshot.total}
+        goldPriceUsd={snapshot.goldPriceUsd}
+        updatedAt={snapshot.updatedAt}
+      />
+
+      {deltas && (
+        <DeltaCards deltas={deltas} goldPriceUsd={snapshot.goldPriceUsd} />
+      )}
+
+      <ChainList chains={snapshot.chains} goldPriceUsd={snapshot.goldPriceUsd} />
+    </div>
   );
 }
