@@ -14,6 +14,7 @@
     "@solana/web3.js": "^1.98.4",
     "@supabase/supabase-js": "^2.100.1",
     "@tailwindcss/postcss": "^4.2.2",
+    "@tailwindcss/typography": "^0.5.19",
     "@types/react": "^18.3.28",
     "@types/react-dom": "^18.3.7",
     "@upstash/qstash": "^2.10.1",
