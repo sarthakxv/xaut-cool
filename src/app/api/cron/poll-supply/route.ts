@@ -39,7 +39,7 @@ async function fetchChainSupply(
   return { totalSupply, treasuryBalances };
 }
 
-export async function GET(request: Request) {
+export async function POST(request: Request) {
   // Verify QStash signature (skip in development)
   if (process.env.NODE_ENV === 'production') {
     const isValid = await verifyQStashSignature(request);
@@ -192,3 +192,5 @@ export async function GET(request: Request) {
     errors: errors.length > 0 ? errors : undefined,
   });
 }
+
+export { POST as GET };
