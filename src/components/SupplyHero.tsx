@@ -2,7 +2,7 @@
 
 import { useUnit } from '@/hooks/useUnit';
 import { convertOz } from '@/lib/units';
-import { formatSupply } from '@/lib/format';
+import { formatCompact } from '@/lib/format';
 import { UnitToggle } from './UnitToggle';
 
 interface SupplyHeroProps {
@@ -14,7 +14,7 @@ interface SupplyHeroProps {
 export function SupplyHero({ totalOz, goldPriceUsd, updatedAt }: SupplyHeroProps) {
   const { unit } = useUnit();
   const converted = convertOz(totalOz, unit, goldPriceUsd);
-  const formatted = formatSupply(converted, unit);
+  const formatted = formatCompact(converted, unit);
   const timeAgo = getTimeAgo(updatedAt);
 
   return (
@@ -23,7 +23,7 @@ export function SupplyHero({ totalOz, goldPriceUsd, updatedAt }: SupplyHeroProps
       <p className="text-5xl font-bold tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
         {formatted}
       </p>
-      <p className="mt-2 text-sm text-[var(--color-text-secondary)]">issued</p>
+      <p className="mt-2 text-sm text-[var(--color-text-secondary)] uppercase">issued</p>
       <div className="mt-4 flex items-center justify-center gap-4">
         <UnitToggle />
         <span className="text-xs text-[var(--color-text-secondary)]">
