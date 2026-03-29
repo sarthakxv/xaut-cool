@@ -19,14 +19,14 @@ export function SupplyHero({ totalOz, goldPriceUsd, updatedAt }: SupplyHeroProps
 
   return (
     <div className="text-center">
-      <p className="mb-2 text-sm text-[var(--color-text-secondary)]">Current Supply</p>
-      <p className="text-5xl font-bold tracking-tight text-[var(--color-text-primary)] sm:text-6xl">
+      {/*<p className="mb-2 text-sm text-[var(--color-text-secondary)]">Current Supply</p>*/}
+      <p className="text-6xl font-extrabold tracking-tighter text-[var(--color-text-primary)] sm:text-8xl">
         {formatted}
       </p>
-      <p className="mt-2 text-sm text-[var(--color-text-secondary)] uppercase">issued</p>
-      <div className="mt-4 flex items-center justify-center gap-4">
+      <p className="mt-2 text-base text-[var(--color-text-secondary)] uppercase">issued</p>
+      <div className="mt-4 flex flex-col items-center justify-center gap-4">
         <UnitToggle />
-        <span className="text-xs text-[var(--color-text-secondary)]">
+        <span className="text-xs text-[var(--color-text-secondary)] opacity-60">
           Updated {timeAgo}
         </span>
       </div>

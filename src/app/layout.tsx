@@ -23,7 +23,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="min-h-screen antialiased">
+      <body className={`${jetbrainsMono.variable} min-h-screen font-[family-name:var(--font-jetbrains-mono)] antialiased`}>
         <Providers>
           <Header />
           <main className="mx-auto max-w-[515px] px-4 py-8">{children}</main>
