@@ -10,9 +10,10 @@ export async function verifyQStashSignature(request: Request): Promise<boolean> 
   if (!signature) return false;
 
   const body = await request.text();
+  const url = request.url;
 
   try {
-    await receiver.verify({ signature, body });
+    await receiver.verify({ signature, body, url });
     return true;
   } catch {
     return false;
