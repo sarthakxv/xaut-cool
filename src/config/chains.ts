@@ -2,7 +2,7 @@ import type { ChainConfig } from '@/types';
 import { TETHER_TREASURY, XAUT0_LOCK_CONTRACT } from './constants';
 
 const ALCHEMY_KEY = process.env.ALCHEMY_API_KEY ?? '';
-const HELIUS_KEY = process.env.HELIUS_API_KEY ?? '';
+const HELIUS_KEY = process.env.HELIUS_API_KEY?.startsWith('placeholder') ? '' : (process.env.HELIUS_API_KEY ?? '');
 
 export const CHAINS: ChainConfig[] = [
   // Native XAUT
