@@ -12,7 +12,7 @@ const NAV_LINKS = [
 export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--color-border)] bg-[var(--color-bg-primary)]/80 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+      <div className="mx-auto flex max-w-[515px] items-center justify-between px-4 py-3">
         <div className="flex items-center gap-4">
           <Link href="/" className="text-lg font-bold text-[var(--color-gold-accent)]">
             xaut.cool

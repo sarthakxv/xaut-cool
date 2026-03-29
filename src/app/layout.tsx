@@ -20,7 +20,7 @@ export default function RootLayout({
       <body className="min-h-screen antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <Header />
-          <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
+          <main className="mx-auto max-w-[515px] px-4 py-8">{children}</main>
           <Footer />
         </ThemeProvider>
       </body>
