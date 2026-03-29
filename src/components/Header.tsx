@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
-import { ThemeToggle } from './ThemeToggle';
 import { GoldPriceBanner } from './GoldPriceBanner';
 
 const NAV_LINKS = [
@@ -34,8 +33,6 @@ export function Header() {
             </Link>
           ))}
         </nav>
-
-        <ThemeToggle />
       </div>
     </header>
   );

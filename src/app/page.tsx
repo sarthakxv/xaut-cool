@@ -2,6 +2,7 @@ import { readLatestSupply, readDeltas } from '@/lib/redis';
 import { SupplyHero } from '@/components/SupplyHero';
 import { DeltaCards } from '@/components/DeltaCards';
 import { ChainList } from '@/components/ChainList';
+import { SupplyPieChart } from '@/components/SupplyPieChart';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,6 +33,12 @@ export default async function Home() {
       )}
 
       <ChainList chains={snapshot.chains} goldPriceUsd={snapshot.goldPriceUsd} />
+
+      <SupplyPieChart
+        chains={snapshot.chains}
+        totalOz={snapshot.total}
+        goldPriceUsd={snapshot.goldPriceUsd}
+      />
     </div>
   );
 }
