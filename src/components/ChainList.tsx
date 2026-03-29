@@ -10,7 +10,7 @@ interface ChainListProps {
 }
 
 export function ChainList({ chains, goldPriceUsd }: ChainListProps) {
-  const [showBridged, setShowBridged] = useState(false);
+  const [showBridged, setShowBridged] = useState(true);
 
   const nativeChains = chains
     .filter((c) => c.chainType === 'native')
@@ -28,14 +28,28 @@ export function ChainList({ chains, goldPriceUsd }: ChainListProps) {
 
       {bridgedChains.length > 0 && (
         <>
-          <button
-            onClick={() => setShowBridged(!showBridged)}
-            className="flex w-full items-center gap-2 py-2 text-sm text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text-primary)]"
-          >
+          <div className="flex items-center gap-2 py-2">
             <div className="h-px flex-1 bg-[var(--color-border)]" />
-            <span>{showBridged ? 'Hide' : 'Show'} Bridged XAUT0 ({bridgedChains.length})</span>
+            <span className="text-sm text-[var(--color-text-secondary)]">
+              Bridged XAUT0 ({bridgedChains.length})
+            </span>
+            <button
+              onClick={() => setShowBridged(!showBridged)}
+              role="switch"
+              aria-checked={showBridged}
+              aria-label="Toggle bridged XAUT0 chains"
+              className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
+                showBridged ? 'bg-[var(--color-gold-accent)]' : 'bg-[var(--color-border)]'
+              }`}
+            >
+              <span
+                className={`inline-block h-3.5 w-3.5 rounded-full bg-white shadow transition-transform ${
+                  showBridged ? 'translate-x-4.5' : 'translate-x-0.5'
+                }`}
+              />
+            </button>
             <div className="h-px flex-1 bg-[var(--color-border)]" />
-          </button>
+          </div>
 
           {showBridged &&
             bridgedChains.map((chain) => (
