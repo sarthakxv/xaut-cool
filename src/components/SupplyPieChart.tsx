@@ -50,12 +50,13 @@ export function SupplyPieChart({ chains, totalOz, goldPriceUsd }: SupplyPieChart
       <h2 className="mb-4 text-center text-sm font-medium text-[var(--color-text-secondary)]">
         XAUT per chain
       </h2>
-      <div className="relative mx-auto h-[300px] w-full max-w-[400px]">
+      <div className="relative mx-auto h-75 w-full max-w-100">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
               data={data}
               cx="50%"
+              fontSize={14}
               cy="50%"
               innerRadius="55%"
               outerRadius="85%"
@@ -90,7 +91,7 @@ export function SupplyPieChart({ chains, totalOz, goldPriceUsd }: SupplyPieChart
           </PieChart>
         </ResponsiveContainer>
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-          <p className="text-xl font-bold text-[var(--color-text-primary)] sm:text-2xl">
+          <p className="text-xl font-bold text-[var(--color-text-primary)] sm:text-lg">
             {formatted}
           </p>
           <p className="text-xs text-[var(--color-text-secondary)]">issued</p>

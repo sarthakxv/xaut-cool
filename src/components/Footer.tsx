@@ -3,8 +3,8 @@ import { ThemeToggle } from './ThemeToggle';
 export function Footer() {
   return (
     <footer className="mt-16 border-t border-[var(--color-border)]">
-      <div className="mx-auto max-w-[515px] px-4 py-8">
-        <div className="text-center text-sm text-[var(--color-text-secondary)]">
+      <div className="mx-auto max-w-5xl px-4 py-8">
+        <div className="text-center text-sm text-[var(--color-text-secondary)] max-w-[515px] mx-auto">
           <p>
             This is a <strong className="text-[var(--color-text-primary)]">third-party</strong> snapshot
             of the current supply of XAUT across multiple blockchains, using publicly accessible on-chain data.
