@@ -10,11 +10,11 @@ export function ChainIcon({ chainId, name, size = 24 }: ChainIconProps) {
   const iconId = chainId.replace('-xaut0', '');
   return (
     <Image
-      src={`/chains/${iconId}.svg`}
+      src={`/icons/${iconId}.svg`}
       alt={name}
       width={size}
       height={size}
-      className="rounded-full"
+      className="rounded-none"
     />
   );
 }
