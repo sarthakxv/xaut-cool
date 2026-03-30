@@ -43,8 +43,7 @@ export function DeltaCards({ deltas, goldPriceUsd }: DeltaCardsProps) {
                         : 'text-[var(--color-text-primary)]'
                   }`}
                 >
-                  {delta.percentage > 0 ? '+' : ''}
-                  {delta.percentage.toFixed(2)}%
+                  {formatPercentage(delta.percentage)}
                 </p>
                 <p className="mt-0.5 text-xs text-[var(--color-text-secondary)]">
                   {formatDeltaAmount(delta.amount, unit, goldPriceUsd)}
@@ -58,6 +57,13 @@ export function DeltaCards({ deltas, goldPriceUsd }: DeltaCardsProps) {
       })}
     </div>
   );
+}
+
+function formatPercentage(pct: number): string {
+  if (pct === 0) return '0.00%';
+  if (pct > 0 && pct < 0.01) return '+<0.01%';
+  if (pct < 0 && pct > -0.01) return '-<0.01%';
+  return `${pct > 0 ? '+' : ''}${pct.toFixed(2)}%`;
 }
 
 function formatDeltaAmount(amountOz: string, unit: Unit, goldPriceUsd: string): string {

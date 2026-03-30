@@ -3,7 +3,7 @@ import { CHAINS } from '@/config/chains';
 import { XAUT0_LOCK_CONTRACT } from '@/config/constants';
 import { fetchTotalSupply, fetchBalanceOf, fetchBridgeLocked } from '@/lib/rpc/evm';
 import { fetchSolanaTokenSupply } from '@/lib/rpc/solana';
-import { fetchGoldPrice } from '@/lib/price';
+import { fetchGoldPrice, fetchXautPriceDeltas } from '@/lib/price';
 import { computeNetSupply, computeTotal, computeDelta } from '@/lib/supply';
 import { insertSupplySnapshots, insertGoldPrice, getSupplyAt } from '@/lib/supabase';
 import {
@@ -130,20 +130,29 @@ export async function POST(request: Request) {
     errors.push(`gold_price: ${err}`);
   }
 
-  // 6. Compute deltas
-  const [past1h, past24h, past7d, past30d] = await Promise.all([
+  // 6. Compute deltas (DB first, CoinGecko price data as fallback)
+  const [past1h, past24h, past7d, past30d, cgDeltas] = await Promise.all([
     getSupplyAt(1),
     getSupplyAt(24),
     getSupplyAt(24 * 7),
     getSupplyAt(24 * 30),
+    fetchXautPriceDeltas().catch((err) => {
+      errors.push(`coingecko_deltas: ${err}`);
+      return null;
+    }),
   ]);
 
+  console.log('[poll-supply] DB snapshots:', { past1h, past24h, past7d, past30d });
+  console.log('[poll-supply] CoinGecko deltas:', JSON.stringify(cgDeltas));
+
   const deltas: SupplyDeltas = {
-    '1h': computeDelta(total, past1h),
-    '24h': computeDelta(total, past24h),
-    '7d': computeDelta(total, past7d),
-    '30d': computeDelta(total, past30d),
+    '1h': computeDelta(total, past1h) ?? cgDeltas?.['1h'] ?? null,
+    '24h': computeDelta(total, past24h) ?? cgDeltas?.['24h'] ?? null,
+    '7d': computeDelta(total, past7d) ?? cgDeltas?.['7d'] ?? null,
+    '30d': computeDelta(total, past30d) ?? cgDeltas?.['30d'] ?? null,
   };
+
+  console.log('[poll-supply] Final deltas:', JSON.stringify(deltas));
 
   // 7. Build snapshot
   const snapshot: SupplySnapshot = {
@@ -189,6 +198,13 @@ export async function POST(request: Request) {
     totalBridged,
     chainsPolled: chainSupplies.length,
     goldPriceUsd: goldPrice.priceUsd,
+    deltas,
+    deltaSources: {
+      '1h': past1h !== null ? 'db' : cgDeltas?.['1h'] ? 'coingecko' : 'none',
+      '24h': past24h !== null ? 'db' : cgDeltas?.['24h'] ? 'coingecko' : 'none',
+      '7d': past7d !== null ? 'db' : cgDeltas?.['7d'] ? 'coingecko' : 'none',
+      '30d': past30d !== null ? 'db' : cgDeltas?.['30d'] ? 'coingecko' : 'none',
+    },
     errors: errors.length > 0 ? errors : undefined,
   });
 }
