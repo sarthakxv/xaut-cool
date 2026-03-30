@@ -4,7 +4,6 @@ import { useUnit } from '@/hooks/useUnit';
 import { convertOz } from '@/lib/units';
 import { formatAsOf, formatCompact } from '@/lib/format';
 import { UnitToggle } from './UnitToggle';
-import PixelGoldBars from './assets/PixelGoldBars';
 import GoldBanner from './GoldBanner';
 
 interface SupplyHeroProps {
