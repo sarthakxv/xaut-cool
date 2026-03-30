@@ -5,6 +5,7 @@ export default function PixelGoldBars() {
       className="h-9 w-auto sm:h-10"
       aria-hidden="true"
       shapeRendering="crispEdges"
+      style={{ animation: 'wiggle 0.6s ease-in-out', transformOrigin: 'center center' }}
     >
       {/* ── Back bar (upper-right) ── */}
       {/* Top narrow edge */}
