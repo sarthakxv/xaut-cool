@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import { NavPills } from './NavPills';
 import { GoldPriceBanner } from './GoldPriceBanner';
-import PixelSunglasses from './assets/PixelSunglasses';
+import PixelGoldBars from './assets/PixelGoldBars';
 
 export function Header() {
   return (
@@ -9,7 +9,7 @@ export function Header() {
       <NavPills />
 
       <div className="mt-8 flex items-center justify-center gap-3 sm:gap-4 px-4">
-        <PixelSunglasses />
+        <PixelGoldBars />
         <span className="text-4xl sm:text-6xl font-bold tracking-tight text-[var(--color-text-primary)]">
           xaut.cool
         </span>
