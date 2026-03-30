@@ -8,12 +8,12 @@ export function UnitToggle() {
   const { unit, setUnit, units } = useUnit();
 
   return (
-    <div className="inline-flex rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-0.5">
+    <div className="inline-flex rounded-full border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-0.5">
       {units.map((u) => (
         <button
           key={u}
           onClick={() => setUnit(u)}
-          className={`rounded-md px-3 py-1 text-sm font-medium transition-colors ${
+          className={`rounded-full px-3 py-1 text-sm font-medium transition-colors ${
             unit === u
               ? 'bg-[var(--color-gold-accent)] text-[var(--color-bg-primary)]'
               : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'

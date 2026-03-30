@@ -1,9 +1,10 @@
 'use client';
 
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
+import { useMounted } from '@/hooks/useMounted';
 import { useUnit } from '@/hooks/useUnit';
 import { convertOz } from '@/lib/units';
-import { formatSupply, formatNumber } from '@/lib/format';
+import { formatSupply, formatNumber, formatCompact } from '@/lib/format';
 import type { ChainSupply } from '@/types';
 
 const CHAIN_COLORS: Record<string, string> = {
@@ -30,6 +31,7 @@ interface SupplyPieChartProps {
 }
 
 export function SupplyPieChart({ chains, totalOz, goldPriceUsd }: SupplyPieChartProps) {
+  const mounted = useMounted();
   const { unit } = useUnit();
 
   const sorted = [...chains].sort(
@@ -43,7 +45,7 @@ export function SupplyPieChart({ chains, totalOz, goldPriceUsd }: SupplyPieChart
   }));
 
   const converted = convertOz(totalOz, unit, goldPriceUsd);
-  const formatted = formatSupply(converted, unit);
+  const formatted = formatCompact(converted, unit);
 
   return (
     <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6">
@@ -51,14 +53,14 @@ export function SupplyPieChart({ chains, totalOz, goldPriceUsd }: SupplyPieChart
         XAUT per chain
       </h2>
       <div className="relative mx-auto h-75 w-full max-w-100">
-        <ResponsiveContainer width="100%" height="100%">
+        {mounted && <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
               data={data}
               cx="50%"
               fontSize={14}
               cy="50%"
-              innerRadius="55%"
+              innerRadius="45%"
               outerRadius="85%"
               paddingAngle={1}
               dataKey="value"
@@ -89,9 +91,9 @@ export function SupplyPieChart({ chains, totalOz, goldPriceUsd }: SupplyPieChart
               }}
             />
           </PieChart>
-        </ResponsiveContainer>
+        </ResponsiveContainer>}
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-          <p className="text-xl font-bold text-[var(--color-text-primary)] sm:text-lg">
+          <p className="text-base sm:text-lg font-bold text-[var(--color-text-primary)]">
             {formatted}
           </p>
           <p className="text-xs text-[var(--color-text-secondary)]">issued</p>

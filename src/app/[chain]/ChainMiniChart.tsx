@@ -1,6 +1,7 @@
 'use client';
 
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip } from 'recharts';
+import { useMounted } from '@/hooks/useMounted';
 import { formatNumber } from '@/lib/format';
 
 interface DataPoint {
@@ -9,6 +10,7 @@ interface DataPoint {
 }
 
 export function ChainMiniChart({ data }: { data: DataPoint[] }) {
+  const mounted = useMounted();
   const chartData = data.map((d) => ({
     time: new Date(d.recorded_at).getTime(),
     supply: parseFloat(d.net_supply),
@@ -20,7 +22,7 @@ export function ChainMiniChart({ data }: { data: DataPoint[] }) {
         Supply (7d)
       </h2>
       <div className="h-48">
-        <ResponsiveContainer width="100%" height="100%">
+        {mounted && <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={chartData}>
             <defs>
               <linearGradient id="goldGradient" x1="0" y1="0" x2="0" y2="1">
@@ -65,7 +67,7 @@ export function ChainMiniChart({ data }: { data: DataPoint[] }) {
               strokeWidth={2}
             />
           </AreaChart>
-        </ResponsiveContainer>
+        </ResponsiveContainer>}
       </div>
     </div>
   );

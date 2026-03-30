@@ -48,7 +48,7 @@ export default async function ChainPage({
         &larr; All chains
       </Link>
 
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-4 mt-5">
         <ChainIcon chainId={chainId} name={chainConfig.name} size={40} />
         <div>
           <h1 className="text-2xl font-bold text-[var(--color-text-primary)]">

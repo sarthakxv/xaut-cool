@@ -10,6 +10,7 @@ import {
   Tooltip,
   CartesianGrid,
 } from 'recharts';
+import { useMounted } from '@/hooks/useMounted';
 import { formatNumber } from '@/lib/format';
 
 interface DataPoint {
@@ -29,6 +30,7 @@ const TIMEFRAME_LABELS: Record<string, string> = {
 };
 
 export function SupplyChart({ data }: SupplyChartProps) {
+  const mounted = useMounted();
   const [timeframe, setTimeframe] = useState<string>('7d');
   const chartData = (data[timeframe] ?? []).map((d) => ({
     time: new Date(d.recordedAt).getTime(),
@@ -58,7 +60,7 @@ export function SupplyChart({ data }: SupplyChartProps) {
           <div className="flex h-full items-center justify-center text-sm text-[var(--color-text-secondary)]">
             No data available for this timeframe yet.
           </div>
-        ) : (
+        ) : mounted ? (
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={chartData}>
               <defs>
@@ -114,7 +116,7 @@ export function SupplyChart({ data }: SupplyChartProps) {
               />
             </AreaChart>
           </ResponsiveContainer>
-        )}
+        ) : null}
       </div>
     </div>
   );

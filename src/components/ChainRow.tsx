@@ -25,7 +25,7 @@ export function ChainRow({ chain, goldPriceUsd }: ChainRowProps) {
       <div className="flex items-center gap-3">
         <ChainIcon chainId={chain.chainId} name={chain.chainName} />
         <div>
-          <p className="font-medium text-[var(--color-text-primary)]">
+          <p className="font-medium text-xl text-[var(--color-text-primary)]">
             {chain.chainName}
           </p>
           {chain.chainType === 'bridged' && (
