@@ -59,6 +59,39 @@ export function formatCompact(value: string, unit: Unit): string {
   return `${formatted}${suffix} ${unit}`;
 }
 
+export function formatCompactParts(
+  value: string,
+  unit: Unit,
+): { number: string; unit: string } {
+  const num = parseFloat(value);
+  if (isNaN(num)) return { number: '0', unit: '' };
+
+  const abs = Math.abs(num);
+  let scaled: number;
+  let suffix: string;
+
+  if (abs >= 1e12) {
+    scaled = num / 1e12;
+    suffix = 'T';
+  } else if (abs >= 1e9) {
+    scaled = num / 1e9;
+    suffix = 'B';
+  } else if (abs >= 1e6) {
+    scaled = num / 1e6;
+    suffix = 'M';
+  } else if (abs >= 1e3) {
+    scaled = num / 1e3;
+    suffix = 'K';
+  } else {
+    scaled = num;
+    suffix = '';
+  }
+
+  const formatted = scaled.toFixed(2);
+  if (unit === 'usd') return { number: `$${formatted}${suffix}`, unit: '' };
+  return { number: `${formatted}${suffix}`, unit };
+}
+
 export function formatDelta(amount: string, percentage: number): string {
   const num = parseFloat(amount);
   if (isNaN(num)) return '0 (0.00%)';
