@@ -1,31 +1,42 @@
-import { Suspense } from 'react';
-import { NavPills } from './NavPills';
-import { GoldPriceBanner } from './GoldPriceBanner';
-import PixelGoldBars from './assets/PixelGoldBars';
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+
+const NAV_LINKS = [
+  { href: '/', label: 'Home' },
+  { href: '/charts', label: 'Charts' },
+  { href: '/bridges', label: 'Bridges' },
+  { href: '/docs/methodology', label: 'Docs' },
+];
 
 export function Header() {
+  const pathname = usePathname();
+
   return (
     <header className="pt-6">
-      <NavPills />
+      <nav className="flex items-center justify-center gap-1">
+        {NAV_LINKS.map((link) => {
+          const isActive =
+            link.href === '/'
+              ? pathname === '/'
+              : pathname.startsWith(link.href);
 
-      <div className="mt-8 flex items-center justify-center gap-3 sm:gap-4 px-4">
-        <PixelGoldBars />
-        <span className="text-4xl sm:text-6xl font-bold tracking-tight text-[var(--color-text-primary)]">
-          xaut.cool
-        </span>
-      </div>
-
-      <div className="mt-4 flex justify-center">
-        <Suspense
-          fallback={
-            <span className="text-sm text-[var(--color-text-secondary)]">
-              Gold: --
-            </span>
-          }
-        >
-          <GoldPriceBanner />
-        </Suspense>
-      </div>
+          return (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
+                isActive
+                  ? 'bg-black/[0.08] text-[var(--color-text-primary)] dark:bg-white/[0.12]'
+                  : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
+              }`}
+            >
+              {link.label}
+            </Link>
+          );
+        })}
+      </nav>
     </header>
   );
 }

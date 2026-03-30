@@ -4,6 +4,8 @@ import { useUnit } from '@/hooks/useUnit';
 import { convertOz } from '@/lib/units';
 import { formatAsOf, formatCompact } from '@/lib/format';
 import { UnitToggle } from './UnitToggle';
+import PixelGoldBars from './assets/PixelGoldBars';
+import GoldBanner from './GoldBanner';
 
 interface SupplyHeroProps {
   totalOz: string;
@@ -19,7 +21,8 @@ export function SupplyHero({ totalOz, goldPriceUsd, updatedAt }: SupplyHeroProps
 
   return (
     <div className="text-center">
-      {/*<p className="mb-2 text-sm text-[var(--color-text-secondary)]">Current Supply</p>*/}
+      <GoldBanner goldPriceUsd={goldPriceUsd} />
+      <p className="mb-2 text-sm text-[var(--color-text-secondary)]">Current Supply</p>
       <p className="text-7xl sm:text-9xl font-bold tracking-tighter text-[var(--color-text-primary] sm:text-nowrap">
         {formatted}
       </p>
