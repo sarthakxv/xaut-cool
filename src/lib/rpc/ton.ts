@@ -3,7 +3,10 @@ import { Address } from '@ton/core';
 import type { ChainConfig } from '@/types';
 
 export async function fetchTonTokenSupply(chain: ChainConfig): Promise<string> {
-  const client = new TonClient({ endpoint: chain.rpcUrl });
+  const client = new TonClient({
+    endpoint: chain.rpcUrl,
+    apiKey: process.env.TONCENTER_API_KEY || undefined,
+  });
   const master = client.open(JettonMaster.create(Address.parse(chain.tokenAddress)));
   const data = await master.getJettonData();
 
