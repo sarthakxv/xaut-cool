@@ -19,6 +19,7 @@ const CHAIN_COLORS: Record<string, string> = {
   'solana-xaut0': '#9945FF',
   'monad-xaut0': '#836EF9',
   'plasma-xaut0': '#0052FF',
+  'ton-xaut0': '#0098EA',
 };
 
 const FALLBACK_COLORS = [

@@ -3,6 +3,7 @@ import { CHAINS } from '@/config/chains';
 import { XAUT0_LOCK_CONTRACT } from '@/config/constants';
 import { fetchTotalSupply, fetchBalanceOf, fetchBridgeLocked } from '@/lib/rpc/evm';
 import { fetchSolanaTokenSupply } from '@/lib/rpc/solana';
+import { fetchTonTokenSupply } from '@/lib/rpc/ton';
 import { fetchGoldPrice, fetchXautPriceDeltas } from '@/lib/price';
 import { computeNetSupply, computeTotal, computeDelta } from '@/lib/supply';
 import { insertSupplySnapshots, insertGoldPrice, getSupplyAt } from '@/lib/supabase';
@@ -24,6 +25,8 @@ async function fetchChainSupply(
 
   if (chain.family === 'solana') {
     totalSupply = await fetchSolanaTokenSupply(chain);
+  } else if (chain.family === 'ton') {
+    totalSupply = await fetchTonTokenSupply(chain);
   } else {
     totalSupply = await fetchTotalSupply(chain);
   }

@@ -154,12 +154,24 @@ export const CHAINS: ChainConfig[] = [
     icon: '/icons/plasma.svg',
     explorerUrl: 'https://plasmascan.to',
   },
+  {
+    id: 'ton-xaut0',
+    name: 'TON',
+    type: 'bridged',
+    family: 'ton',
+    tokenAddress: 'EQA1R_LuQCLHlMgOo1S4G7Y7W1cd0FrAkbA10Zq7rddKxi9k',
+    decimals: 6,
+    rpcUrl: 'https://toncenter.com/api/v2/jsonRPC',
+    icon: '/icons/ton.svg',
+    explorerUrl: 'https://tonviewer.com',
+  },
 ];
 
 export const NATIVE_CHAINS = CHAINS.filter((c) => c.type === 'native');
 export const BRIDGED_CHAINS = CHAINS.filter((c) => c.type === 'bridged');
 export const EVM_CHAINS = CHAINS.filter((c) => c.family === 'evm');
 export const SOLANA_CHAINS = CHAINS.filter((c) => c.family === 'solana');
+export const TON_CHAINS = CHAINS.filter((c) => c.family === 'ton');
 
 export function getChain(id: string): ChainConfig | undefined {
   return CHAINS.find((c) => c.id === id);
