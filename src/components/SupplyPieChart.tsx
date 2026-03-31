@@ -17,7 +17,7 @@ const CHAIN_COLORS: Record<string, string> = {
   'ink-xaut0': '#7C3AED',
   'polygon-xaut0': '#8247E5',
   'solana-xaut0': '#9945FF',
-  'monad-xaut0': '#836EF9',
+  'monad-xaut0': '#6E54FF',
   'plasma-xaut0': '#0052FF',
   'ton-xaut0': '#0098EA',
 };
