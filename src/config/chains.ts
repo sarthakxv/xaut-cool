@@ -130,6 +130,30 @@ export const CHAINS: ChainConfig[] = [
     explorerUrl: 'https://solscan.io',
     oftAddress: 'XWxJJE6Dq8EgdnhMWYU587f7St4HJuWbBHPstV2GtKR',
   },
+  {
+    id: 'monad-xaut0',
+    name: 'Monad',
+    type: 'bridged',
+    family: 'evm',
+    chainId: 143,
+    tokenAddress: '0x01bff41798a0bcf287b996046ca68b395dbc1071',
+    decimals: 6,
+    rpcUrl: 'https://rpc.monad.xyz',
+    icon: '/icons/monad.svg',
+    explorerUrl: 'https://monadscan.com',
+  },
+  {
+    id: 'plasma-xaut0',
+    name: 'Plasma',
+    type: 'bridged',
+    family: 'evm',
+    chainId: 9745,
+    tokenAddress: '0x1B64B9025EEbb9A6239575dF9Ea4b9Ac46D4d193',
+    decimals: 6,
+    rpcUrl: 'https://rpc.plasma.to',
+    icon: '/icons/plasma.svg',
+    explorerUrl: 'https://plasmascan.to',
+  },
 ];
 
 export const NATIVE_CHAINS = CHAINS.filter((c) => c.type === 'native');
