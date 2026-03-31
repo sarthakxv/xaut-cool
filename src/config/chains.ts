@@ -156,9 +156,9 @@ export const CHAINS: ChainConfig[] = [
     explorerUrl: 'https://plasmascan.to',
   },
   {
-    id: 'ton',
+    id: 'ton-xaut0',
     name: 'TON',
-    type: 'native',
+    type: 'bridged',
     family: 'ton',
     tokenAddress: 'EQA1R_LuQCLHlMgOo1S4G7Y7W1cd0FrAkbA10Zq7rddKxi9k',
     decimals: 6,
