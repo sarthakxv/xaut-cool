@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useSyncExternalStore } from 'react';
 
+const subscribe = () => () => {};
+
+// false during SSR and hydration, true afterwards — without a setState-in-effect re-render.
 export function useMounted() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  return mounted;
+  return useSyncExternalStore(subscribe, () => true, () => false);
 }

@@ -1,20 +1,19 @@
 'use client';
 
 import { useTheme } from 'next-themes';
-import { useEffect, useState } from 'react';
+import { useMounted } from '@/hooks/useMounted';
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  // resolvedTheme, not theme: with defaultTheme="system", theme is "system" and the first click was a no-op.
+  const { resolvedTheme: theme, setTheme } = useTheme();
+  const mounted = useMounted();
 
-  useEffect(() => setMounted(true), []);
-
-  if (!mounted) return <div className="h-8 w-8" />;
+  if (!mounted) return <div className="h-11 w-11" />;
 
   return (
     <button
       onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-      className="rounded-lg p-2 transition-colors hover:bg-[var(--color-bg-card)]"
+      className="rounded-lg p-3.5 transition-colors hover:bg-[var(--color-bg-card)]"
       aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
     >
       {theme === 'dark' ? (

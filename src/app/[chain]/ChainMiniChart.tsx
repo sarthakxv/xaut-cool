@@ -56,7 +56,7 @@ export function ChainMiniChart({ data }: { data: DataPoint[] }) {
                 borderRadius: '8px',
                 fontSize: '12px',
               }}
-              labelFormatter={(ts) => new Date(ts).toLocaleString()}
+              labelFormatter={(ts) => new Date(Number(ts)).toLocaleString()}
               formatter={(value) => [formatNumber(String(value ?? 0)) + ' oz', 'Supply']}
             />
             <Area

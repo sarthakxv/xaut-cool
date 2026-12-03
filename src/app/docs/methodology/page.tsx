@@ -32,7 +32,7 @@ export default function MethodologyPage() {
         <h2 className="text-lg font-semibold">Supply calculation</h2>
 
         <h3 className="text-base font-medium">Native chains</h3>
-        <pre className="overflow-x-auto rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-3 text-sm">
+        <pre className="whitespace-pre-wrap break-words rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-3 text-sm">
           <code>{`NativeSupply = totalSupply() − sum(treasury balanceOf())`}</code>
         </pre>
         <p>
@@ -42,7 +42,7 @@ export default function MethodologyPage() {
         </p>
 
         <h3 className="text-base font-medium">Bridged chains (XAUT0)</h3>
-        <pre className="overflow-x-auto rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-3 text-sm">
+        <pre className="whitespace-pre-wrap break-words rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-3 text-sm">
           <code>{`BridgedSupply = OFT totalSupply()`}</code>
         </pre>
         <p>
@@ -51,7 +51,7 @@ export default function MethodologyPage() {
         </p>
 
         <h3 className="text-base font-medium">Total supply</h3>
-        <pre className="overflow-x-auto rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-3 text-sm">
+        <pre className="whitespace-pre-wrap break-words rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-3 text-sm">
           <code>{`Total = sum(NativeSupply) across native chains only`}</code>
         </pre>
         <p>

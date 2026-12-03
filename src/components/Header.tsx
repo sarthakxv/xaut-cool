@@ -26,7 +26,7 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
+              className={`rounded-full px-3 py-3 sm:px-5 sm:py-2 text-sm font-medium transition-colors ${
                 isActive
                   ? 'bg-black/[0.08] text-[var(--color-text-primary)] dark:bg-white/[0.12]'
                   : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'

@@ -37,13 +37,13 @@ export default async function ChainPage({
     ? `${chainConfig.explorerUrl}/token/${chainConfig.tokenAddress}`
     : chainConfig.family === 'solana'
       ? `${chainConfig.explorerUrl}/token/${chainConfig.tokenAddress}`
-      : '#';
+      : `${chainConfig.explorerUrl}/${chainConfig.tokenAddress}`;
 
   return (
     <div className="space-y-8">
       <Link
         href="/"
-        className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+        className="inline-block -my-3 py-3 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
       >
         &larr; All chains
       </Link>
