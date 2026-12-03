@@ -4,7 +4,7 @@ import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
 import { useMounted } from '@/hooks/useMounted';
 import { useUnit } from '@/hooks/useUnit';
 import { convertOz } from '@/lib/units';
-import { formatSupply, formatNumber, formatCompact } from '@/lib/format';
+import { formatNumber, formatCompact } from '@/lib/format';
 import type { ChainSupply } from '@/types';
 
 const CHAIN_COLORS: Record<string, string> = {

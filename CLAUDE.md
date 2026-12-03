@@ -76,7 +76,7 @@ All 9 chains defined in `src/config/chains.ts` with contract addresses, RPC URLs
 
 ## Stack
 
-Next.js 14 (App Router), TypeScript 6, Tailwind CSS 4, Viem 2, @solana/web3.js, Recharts 3, Supabase, Upstash Redis/QStash. Package manager: pnpm.
+Next.js 16 (App Router, Turbopack), React 19, TypeScript 6, Tailwind CSS 4, Viem 2, @solana/web3.js 3, Recharts 3, Supabase, Upstash Redis/QStash. Package manager: pnpm.
 
 ## Path Alias
 

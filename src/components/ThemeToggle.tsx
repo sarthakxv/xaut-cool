@@ -1,13 +1,12 @@
 'use client';
 
 import { useTheme } from 'next-themes';
-import { useEffect, useState } from 'react';
+import { useMounted } from '@/hooks/useMounted';
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  // resolvedTheme, not theme: with defaultTheme="system", theme is "system" and the first click was a no-op.
+  const { resolvedTheme: theme, setTheme } = useTheme();
+  const mounted = useMounted();
 
   if (!mounted) return <div className="h-8 w-8" />;
 

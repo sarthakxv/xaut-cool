@@ -6,36 +6,41 @@
     "dev": "next dev -p 3005",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest"
   },
   "packageManager": "pnpm@10.30.3",
+  "engines": {
+    "node": "24.x"
+  },
   "dependencies": {
-    "@solana/web3.js": "^1.98.4",
-    "@supabase/supabase-js": "^2.100.1",
-    "@tailwindcss/postcss": "^4.2.2",
-    "@tailwindcss/typography": "^0.5.19",
+    "@solana/web3.js": "^3.2.1",
+    "@supabase/supabase-js": "^2.120.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/typography": "^0.5.20",
     "@ton/core": "^0.63.1",
     "@ton/crypto": "^3.3.0",
-    "@ton/ton": "^16.2.2",
-    "@types/react": "^18.3.28",
-    "@types/react-dom": "^18.3.7",
-    "@upstash/qstash": "^2.10.1",
-    "@upstash/redis": "^1.37.0",
-    "next": "^14.2.35",
+    "@ton/ton": "^16.3.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@upstash/qstash": "^2.13.0",
+    "@upstash/redis": "^1.41.1",
+    "next": "^16.5.0",
     "next-themes": "^0.4.6",
-    "postcss": "^8.5.8",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "recharts": "^3.8.1",
-    "tailwindcss": "^4.2.2",
-    "typescript": "^6.0.2",
-    "viem": "^2.47.6"
+    "postcss": "^8.5.34",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "viem": "^2.58.8"
   },
   "devDependencies": {
-    "@types/node": "^25.5.0",
-    "@vitejs/plugin-react": "^6.0.1",
-    "vitest": "^4.1.2"
+    "@types/node": "^26.6.11",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "^16.5.0",
+    "vitest": "^5.1.2"
   }
 }

@@ -2,7 +2,6 @@
 
 import { useUnit } from '@/hooks/useUnit';
 import { UNIT_LABELS } from '@/lib/units';
-import type { Unit } from '@/types';
 
 export function UnitToggle() {
   const { unit, setUnit, units } = useUnit();
