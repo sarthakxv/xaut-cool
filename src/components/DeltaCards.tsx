@@ -2,7 +2,7 @@
 
 import { useUnit } from '@/hooks/useUnit';
 import { convertOz } from '@/lib/units';
-import { formatNumber } from '@/lib/format';
+import { formatCompact } from '@/lib/format';
 import type { SupplyDeltas, Unit } from '@/types';
 
 interface DeltaCardsProps {
@@ -21,7 +21,7 @@ export function DeltaCards({ deltas, goldPriceUsd }: DeltaCardsProps) {
   const { unit } = useUnit();
 
   return (
-    <div className="grid grid-cols-4 gap-3">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       {(['30d', '7d', '24h', '1h'] as const).map((tf) => {
         const delta = deltas[tf];
         return (
@@ -69,6 +69,7 @@ function formatPercentage(pct: number): string {
 function formatDeltaAmount(amountOz: string, unit: Unit, goldPriceUsd: string): string {
   const converted = convertOz(amountOz, unit, goldPriceUsd);
   const num = parseFloat(converted);
+  if (num === 0 || isNaN(num)) return '0';
   const sign = num > 0 ? '+' : '';
-  return `${sign}${formatNumber(converted)}`;
+  return `${sign}${formatCompact(converted, unit)}`;
 }

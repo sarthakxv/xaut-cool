@@ -36,7 +36,7 @@ export function BridgeList({ bridgedChains, lockAmount, goldPriceUsd }: BridgeLi
           <Link
             key={chain.chainId}
             href={`/${chain.chainId}`}
-            className="flex items-center justify-between rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] px-4 py-3 transition-colors hover:border-[var(--color-gold-accent)]/30"
+            className="flex flex-wrap items-center justify-between gap-x-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] px-4 py-3 transition-colors hover:border-[var(--color-gold-accent)]/30"
           >
             <div className="flex items-center gap-3">
               <ChainIcon chainId={chain.chainId} name={chain.chainName} />
@@ -47,7 +47,7 @@ export function BridgeList({ bridgedChains, lockAmount, goldPriceUsd }: BridgeLi
                 <p className="text-xs text-[var(--color-text-secondary)]">XAUT0</p>
               </div>
             </div>
-            <p className="font-medium text-[var(--color-text-primary)]">
+            <p className="ml-auto whitespace-nowrap font-medium text-[var(--color-text-primary)]">
               {formatSupply(convertOz(chain.netSupply, unit, goldPriceUsd), unit)}
             </p>
           </Link>

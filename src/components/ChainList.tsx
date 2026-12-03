@@ -38,7 +38,7 @@ export function ChainList({ chains, goldPriceUsd }: ChainListProps) {
               role="switch"
               aria-checked={showBridged}
               aria-label="Toggle bridged XAUT0 chains"
-              className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
+              className={`relative after:absolute after:-inset-3 inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
                 showBridged ? 'bg-[var(--color-gold-accent)]' : 'bg-[var(--color-border)]'
               }`}
             >

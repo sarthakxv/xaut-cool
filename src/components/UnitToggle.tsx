@@ -12,7 +12,7 @@ export function UnitToggle() {
         <button
           key={u}
           onClick={() => setUnit(u)}
-          className={`rounded-full px-3 py-1 text-sm font-medium transition-colors ${
+          className={`relative min-w-11 rounded-full px-3 py-1 after:absolute after:inset-x-0 after:-inset-y-2 text-sm font-medium transition-colors ${
             unit === u
               ? 'bg-[var(--color-gold-accent)] text-[var(--color-bg-primary)]'
               : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'

@@ -44,7 +44,7 @@ export function SupplyChart({ data }: SupplyChartProps) {
           <button
             key={key}
             onClick={() => setTimeframe(key)}
-            className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+            className={`min-w-11 rounded-lg px-3 py-3 sm:py-1.5 text-sm font-medium transition-colors ${
               timeframe === key
                 ? 'bg-[var(--color-gold-accent)] text-[var(--color-bg-primary)]'
                 : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'

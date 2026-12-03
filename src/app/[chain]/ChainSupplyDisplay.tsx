@@ -28,11 +28,11 @@ export function ChainSupplyDisplay({ supply, goldPriceUsd }: Props) {
     <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4">
       <div className="space-y-3">
         {rows.map((row) => (
-          <div key={row.label} className="flex justify-between">
+          <div key={row.label} className="flex flex-wrap items-baseline justify-between gap-x-4">
             <span className="text-sm text-[var(--color-text-secondary)]">{row.label}</span>
-            <span className="font-medium text-[var(--color-text-primary)]">
+            <span className="ml-auto whitespace-nowrap font-medium text-[var(--color-text-primary)]">
+              {row.value.startsWith('-') ? '−' : ''}
               {formatSupply(convertOz(row.value.replace('-', ''), unit, goldPriceUsd), unit)}
-              {row.value.startsWith('-') ? ' (subtracted)' : ''}
             </span>
           </div>
         ))}
