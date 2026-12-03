@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { fetchAllRows, thin } from './history';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
@@ -72,39 +73,45 @@ export async function getSupplyAt(hoursAgo: number) {
 export async function getChainHistory(chainId: string, hoursBack: number) {
   const since = new Date(Date.now() - hoursBack * 60 * 60 * 1000).toISOString();
 
-  const { data, error } = await supabase
-    .from('supply_snapshots')
-    .select('net_supply, recorded_at')
-    .eq('chain_id', chainId)
-    .gte('recorded_at', since)
-    .order('recorded_at', { ascending: true });
-
-  if (error) throw new Error(`Failed to fetch chain history: ${error.message}`);
-  return data ?? [];
+  const rows = await fetchAllRows((from, to) =>
+    supabase
+      .from('supply_snapshots')
+      .select('net_supply, recorded_at', { count: 'exact' })
+      .eq('chain_id', chainId)
+      .gte('recorded_at', since)
+      .order('recorded_at', { ascending: true })
+      .order('id', { ascending: true })
+      .range(from, to)
+  );
+  return thin(rows);
 }
 
 export async function getTotalSupplyHistory(hoursBack: number) {
   const since = new Date(Date.now() - hoursBack * 60 * 60 * 1000).toISOString();
 
-  const { data, error } = await supabase
-    .from('supply_snapshots')
-    .select('chain_id, chain_type, net_supply, recorded_at')
-    .eq('chain_type', 'native')
-    .gte('recorded_at', since)
-    .order('recorded_at', { ascending: true });
-
-  if (error) throw new Error(`Failed to fetch supply history: ${error.message}`);
+  const rows = await fetchAllRows((from, to) =>
+    supabase
+      .from('supply_snapshots')
+      .select('chain_id, chain_type, net_supply, recorded_at', { count: 'exact' })
+      .eq('chain_type', 'native')
+      .gte('recorded_at', since)
+      .order('recorded_at', { ascending: true })
+      .order('id', { ascending: true })
+      .range(from, to)
+  );
 
   const byTime = new Map<string, number>();
-  for (const row of data ?? []) {
+  for (const row of rows) {
     const ts = new Date(row.recorded_at);
     ts.setMinutes(Math.round(ts.getMinutes() / 5) * 5, 0, 0);
     const key = ts.toISOString();
     byTime.set(key, (byTime.get(key) ?? 0) + parseFloat(row.net_supply));
   }
 
-  return Array.from(byTime.entries()).map(([recordedAt, netSupply]) => ({
-    recordedAt,
-    netSupply: netSupply.toString(),
-  }));
+  return thin(
+    Array.from(byTime.entries()).map(([recordedAt, netSupply]) => ({
+      recordedAt,
+      netSupply: netSupply.toString(),
+    }))
+  );
 }
